@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay · AI 워크플로우</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><span class="logo" aria-hidden="true">↗</span><strong>Relay</strong><span class="mode">시뮬레이션</span></header>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">WORKFLOW STUDIO</p>
+      <h1>AI 협업 워크플로우</h1>
+      <p>하나의 요청을 여러 AI에 나누고 결과를 한곳에서 검토해요.</p>
+    </header>
+    <div class="workspace">
+      <section class="panel">
+        <h2>실행 설정</h2>
+        <form id="workflow">
+          <label for="prompt">작업 요청</label>
+          <textarea id="prompt" required placeholder="AI에게 맡길 작업을 입력하세요"></textarea>
+          <button type="button" class="plain" id="example">예시 요청 넣기 ↗</button>
+          <fieldset>
+            <legend>참여 에이전트</legend>
+            <div id="agents"></div>
+          </fieldset>
+          <label for="strategy">실행 방식</label>
+          <select id="strategy">
+            <option value="parallel">병렬 · 각자 분석 후 종합</option>
+            <option value="sequence">순차 · 앞 단계 결과를 다음에 전달</option>
+          </select>
+          <button class="run" id="run">워크플로우 실행 <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+      <section class="panel output">
+        <div class="output-head"><h2>실행 결과</h2><span id="status" role="status">대기 중</span></div>
+        <div id="results" class="empty">
+          <span class="empty-icon" aria-hidden="true">↯</span>
+          <strong>아직 실행 결과가 없어요</strong>
+          <p>워크플로우를 실행하면 에이전트별 진행 상태와 종합 결과가 여기에 표시돼요.</p>
+        </div>
+      </section>
+    </div>
+    <footer>브라우저에서 예시 응답을 생성해요. 작업 요청은 외부로 전송되지 않아요.</footer>
+  </main>
+</body>
+</html>
